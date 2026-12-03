@@ -1,0 +1,23 @@
+project_sim <- function(n, rdist, betas, rho=0){
+  
+  p <- length(betas)
+  x0 <- rep(1,p)
+  x1 <- rdist(n)
+  x8 <- rdist(n)
+  
+  # This sets the correlation to 0.2
+  ## assumes first and last x are independent but the rest have rho corr
+  S_x <- matrix(rho, nrow= p-2, ncol= p-2)
+  diag(S_x) <- 1
+  Xmat <- rmvnorm(n,sigma=S_x)
+  X <- cbind(x1, Xmat, x8)
+  X <- round(X, 3)
+  colnames(X) <- paste0("x", 1:p)
+  y <- X%*%betas+rdist(n)
+  #return(X)
+  
+  y <- X%*%betas + rdist(n)
+  y <- round(y, 3)
+  D <- cbind.data.frame(X,y)
+  return(D)
+}
